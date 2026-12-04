@@ -1,28 +1,74 @@
-Machine Learning & Data Science Workspace
-Welcome to my Machine Learning (ML) and Data Science (DS) Code Workspace! This repository serves as a comprehensive collection of my work, explorations, and projects in the fields of ML and DS. Here, you’ll find a variety of resources, including Python scripts, notebooks, and datasets, all aimed at mastering essential concepts and techniques in these dynamic domains.
+# ML + Data Structures Workspace, with a House Price Estimator
 
-Repository Structure
-📂 Data Preparation: Scripts and notebooks for data cleaning, preprocessing, and feature engineering. This section covers essential steps like handling missing values, encoding categorical variables, and normalizing data.
+A learning workspace (regression, neural nets, data structures, interview prep) plus one finished product:
+a **Streamlit house price estimator** with prediction intervals, explanations, batch CSV scoring and a model card.
 
-📂 Exploratory Data Analysis (EDA): Detailed EDA scripts that help in understanding the underlying patterns, distributions, and relationships in the datasets. Includes visualizations and statistical summaries.
+## House Price Estimator
 
-📂 Hypothesis Testing: Code related to hypothesis testing, including p-value calculations, ANOVA, chi-square tests, and other statistical methods that are fundamental to validating assumptions in data science.
+**Problem.** Give a quick, honest price estimate for a California neighbourhood (census block group) with a
+range that says how unsure the model is. **For:** people learning about calibrated regression / model cards.
+It is a teaching-grade tool, not an appraisal tool.
 
-📂 Machine Learning Models: Implementation of various ML algorithms, from linear regression to advanced ensemble methods like Random Forests and XGBoost. Each script includes model training, evaluation, and hyperparameter tuning.
+**Features**
+- Form: 8 block-group features, estimate plus 80% interval.
+- Per-prediction explanation (occlusion: change vs. replacing each feature by the training median).
+- Batch scoring: upload a CSV, download predictions with `pred_low/pred_price/pred_high` (max 50,000 rows).
+- Model card with real held-out metrics and global permutation importance.
 
-📂 Deep Learning: Notebooks covering neural networks, including multi-layer perceptrons, convolutional neural networks (CNNs), and recurrent neural networks (RNNs). This section also includes model implementations using frameworks like TensorFlow and PyTorch.
+**How it works.** Three `HistGradientBoostingRegressor` quantile models (10%, 50%, 90%) plus a split-conformal
+margin (conformalized quantile regression) so the interval has its nominal coverage on unseen data.
+Code: `house_price/` (logic + UI), `streamlit_app.py` (entry), `scripts/train.py` (retrain), `models/` (artifact).
 
-📂 Projects: End-to-end projects that demonstrate the application of ML and DS concepts to solve real-world problems. Each project includes problem statements, data preprocessing, model development, and evaluation.
+**Metrics** (held-out test split, 4,128 block groups, never used for fitting/calibration; seed 42,
+data: `sklearn.datasets.fetch_california_housing`, 1990 census, prices in 1990 USD):
 
-📂 Resources & Tutorials: A collection of tutorials and reference materials that provide additional insights into specific ML and DS topics. This includes both theoretical explanations and practical code examples.
+| Metric | Value |
+|---|---|
+| MAE | $30,344 |
+| RMSE | $48,340 |
+| R2 | 0.826 |
+| Median abs % error | 11.0% |
+| 80% interval coverage | 80.0% (mean width $99,856) |
 
-Key Features
-🧠 Applied Learning: The code in this workspace is designed to be practical and applicable, focusing on real-world datasets and problem-solving techniques.
-🔍 Thorough Documentation: Each script and notebook is accompanied by clear documentation, explaining the purpose, methods, and results.
-📊 Data-Driven: Emphasis on data exploration and statistical methods to guide model selection and evaluation.
-🚀 Continuous Learning: This repository is regularly updated with new content as I continue to explore and learn more about ML and DS.
-Getting Started
-To get started, clone this repository and explore the various directories. Each section is self-contained, so you can dive into the topics that interest you the most. Be sure to check out the README.md files in each directory for detailed instructions and explanations.
+Top permutation importances (MAE increase when shuffled): Latitude (+$60,271), Longitude (+$52,037), MedInc (+$40,839).
 
-Contributing
-I welcome contributions and suggestions! If you have any ideas for new projects, improvements, or resources, feel free to open an issue or submit a pull request.
+**Why the repo's old pickles were not used.** `legacy_models/house_trained_model.pkl` and `trained_model.pkl` are
+scikit-learn 1.4.2 GradientBoosting (huber) models over 359 features, saved without training data, code or (for one)
+feature names. They cannot be validated or reproduced, and unpickling files across versions is unsafe, so they were
+kept untouched and **never loaded**. The app model was retrained from public data; versions are in `models/VERSIONS.txt`.
+
+**Limitations.** 1990 data, block-group medians capped at $500,000 (not single houses, not today's prices);
+California only; marginal (average) interval coverage; larger errors in expensive areas. Do not use for lending
+or appraisal.
+
+**Run locally**
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+pip install pytest && pytest        # 13 tests
+python scripts/train.py             # optional: retrain (needs internet for the dataset)
+```
+**Deploy:** share.streamlit.io, repo branch of your choice, main file `streamlit_app.py` (no secrets needed).
+Note: the app sets `OMP_NUM_THREADS=1` by default because multi-threaded OpenMP was pathologically slow in containers.
+
+## Workspace index
+
+| Path | What it is |
+|---|---|
+| `data_structures/python_builtin_structures.py` | Demo of list/tuple/set/dict/str/range/bytes/frozenset operations (tested in `tests/`). Was also duplicated as `Project1.py` (removed, byte-identical). |
+| `data_structures/deck_of_cards_sorting.py` | Builds, shuffles and sorts a 52-card deck with pandas (tested). |
+| `learning/regression/linear.py` | Simple linear regression with `scipy.stats.linregress`. |
+| `learning/regression/linear_advanced.py` | Linear regression on 1M synthetic points with sklearn, MSE/R2 and plots. |
+| `learning/regression/polynomial.py` | Degree-3 polynomial fit with R2 and a prediction. |
+| `learning/regression/study_time_vs_marks.csv` | Small study-time vs score dataset. |
+| `learning/neural_nets/back_propagation_xor.py` | NumPy two-layer network learning XOR by backpropagation. |
+| `learning/stats_viz/data_distribution.py` | Histograms of uniform/normal data and scatter plots. |
+| `learning/stats_viz/html_requests.html` | Small HTML page demoing HTTP status code responses. |
+| `learning/databases/mysql_test.py` | MySQL insert/select demo; reads the password from `MYSQL_PASSWORD`. |
+| `learning/notebooks/svm.ipynb` | SVM classification notebook (with outputs). |
+| `learning/notebooks/linreg_statistics.ipynb` | Stub: linear regression statistics (empty `read_csv`). |
+| `learning/notebooks/regression_logistic.ipynb` | Stub: logistic regression notebook. |
+| `learning/notebooks/csv.ipynb` | Stub notebook. `image.png` is an image kept alongside. |
+| `learning/interview_prep/main_questions.md` | Worked solutions to 6 classic interview problems (Two Sum, Kadane, ...). |
+| `integrations/Pinecone.py` | Pinecone vector DB quickstart. **Needs your own Pinecone API key; unchanged from the original (it contains a hardcoded key, which should be revoked).** |
+| `legacy_models/*.pkl` | Original pickles (sklearn 1.4.2), preserved, not loaded by anything. |

@@ -1,3 +1,4 @@
+import os
 import mysql.connector
 from mysql.connector import Error
 
@@ -7,7 +8,7 @@ try:
         host='localhost',         
         database='mydatabase',    
         user='root',      
-        password='RijulRyka@2608'   
+        password=os.environ.get('MYSQL_PASSWORD', '')   
     )
 
     if connection.is_connected():
