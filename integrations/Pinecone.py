@@ -1,11 +1,11 @@
 #from pinecone import Pinecone, ServerlessSpec
 
-#pc = Pinecone(api_key="a419417e-0e49-48de-ad2f-dabde984c611")
+import os
 
 from pinecone.grpc import PineconeGRPC as Pinecone
 from pinecone import ServerlessSpec
 
-pc = Pinecone(api_key='a419417e-0e49-48de-ad2f-dabde984c611')
+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])  # never hardcode keys
 
 # pc.create_index(
 #    name="quickstart",

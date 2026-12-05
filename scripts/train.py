@@ -13,10 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import house_price  # noqa: F401  (sets thread env before sklearn)
-import joblib, numpy, pandas, sklearn  # noqa: E401
+import joblib  # noqa: E401
+import numpy
+import pandas
+import sklearn
 from sklearn.datasets import fetch_california_housing
 
+import house_price  # noqa: F401  (sets thread env before sklearn)
 from house_price import model as M
 from house_price.features import FEATURE_NAMES, TARGET
 
@@ -32,6 +35,8 @@ def main() -> None:
     metrics["target_range_usd"] = [float(df[TARGET].min() * M.UNIT), float(df[TARGET].max() * M.UNIT)]
     metrics["data_source"] = "sklearn.datasets.fetch_california_housing (1990 US census block groups, n=20640)"
     M.save(b)
+    parts["train"][FEATURE_NAMES + [TARGET]].to_csv(ROOT / "models" / "reference.csv.gz", index=False)
+    metrics["training_ranges"] = {f: {"min": float(df[f].min()), "max": float(df[f].max())} for f in FEATURE_NAMES}
     (ROOT / "models" / "metrics.json").write_text(json.dumps(metrics, indent=2))
     test.head(500).to_csv(ROOT / "models" / "sample_test.csv", index=False)
     versions = {"python": platform.python_version(), "scikit-learn": sklearn.__version__, "numpy": numpy.__version__,

@@ -9,6 +9,17 @@ a **Streamlit house price estimator** with prediction intervals, explanations, b
 range that says how unsure the model is. **For:** people learning about calibrated regression / model cards.
 It is a teaching-grade tool, not an appraisal tool.
 
+**Who it's for / business value.** A buyer's agent, small lender analyst or relocation planner who needs a fast,
+explainable sanity check of neighbourhood-level value with an honest uncertainty range, in today's dollars, plus
+batch scoring with automatic flags for inputs the model has never seen. Comparable block groups let the user check
+the number against real data. Mainstream tools (Zillow/Redfin) publish similar ranges but no comps-vs-model
+transparency for their estimates; this one shows its working. Teaching-grade, not an appraisal.
+
+**New in v2:** today's-dollar view (FHFA California HPI x4.26, 1990 Q2 to latest quarter, clearly labelled and
+switchable; a statewide ratio, not a current-market model), 5 comparable block groups, interval plot + coloured
+effect chart, out-of-range input warnings (single and batch), batch API snippet, SECURITY.md, CI.
+Model metrics are unchanged (retrain is deterministic): R2 0.826 before and after.
+
 **Features**
 - Form: 8 block-group features, estimate plus 80% interval.
 - Per-prediction explanation (occlusion: change vs. replacing each feature by the training median).
@@ -45,10 +56,13 @@ or appraisal.
 ```
 pip install -r requirements.txt
 streamlit run streamlit_app.py
-pip install pytest && pytest        # 13 tests
+pip install pytest && pytest        # 18 tests
 python scripts/train.py             # optional: retrain (needs internet for the dataset)
 ```
-**Deploy:** share.streamlit.io, repo branch of your choice, main file `streamlit_app.py` (no secrets needed).
+**Deploy:** share.streamlit.io, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13 (no secrets needed).
+
+**Security:** see `SECURITY.md` (old Pinecone key and MySQL password are in git history: rotate them).
+Refresh HPI: `curl -sL https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv | grep '^CA,'` (add the header `state,year,quarter,index_nsa`).
 Note: the app sets `OMP_NUM_THREADS=1` by default because multi-threaded OpenMP was pathologically slow in containers.
 
 ## Workspace index
@@ -70,5 +84,5 @@ Note: the app sets `OMP_NUM_THREADS=1` by default because multi-threaded OpenMP 
 | `learning/notebooks/regression_logistic.ipynb` | Stub: logistic regression notebook. |
 | `learning/notebooks/csv.ipynb` | Stub notebook. `image.png` is an image kept alongside. |
 | `learning/interview_prep/main_questions.md` | Worked solutions to 6 classic interview problems (Two Sum, Kadane, ...). |
-| `integrations/Pinecone.py` | Pinecone vector DB quickstart. **Needs your own Pinecone API key; unchanged from the original (it contains a hardcoded key, which should be revoked).** |
+| `integrations/Pinecone.py` | Pinecone vector DB quickstart. **Reads `PINECONE_API_KEY` from the environment; the old hardcoded key is still in git history and must be revoked (SECURITY.md).** |
 | `legacy_models/*.pkl` | Original pickles (sklearn 1.4.2), preserved, not loaded by anything. |

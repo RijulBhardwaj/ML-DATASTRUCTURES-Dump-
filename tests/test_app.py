@@ -23,7 +23,7 @@ def test_estimate_page_after_submit():
     assert not at.exception
     assert at.metric[0].label == "Estimated price"
     price = float(at.metric[0].value.replace("$", "").replace(",", ""))
-    assert 50_000 < price < 600_000
+    assert 50_000 < price < 4_000_000
 
 
 def test_batch_page_loads_and_explains():
