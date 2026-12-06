@@ -1,7 +1,29 @@
 # ML + Data Structures Workspace, with a House Price Estimator
 
-A learning workspace (regression, neural nets, data structures, interview prep) plus one finished product:
-a **Streamlit house price estimator** with prediction intervals, explanations, batch CSV scoring and a model card.
+Calibrated California house-price estimates with honest 80% intervals, explanations, batch CSV scoring and a model card, plus a learning workspace (regression, neural nets, data structures, interview prep).
+
+[![CI](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/ml-datastructures-dump-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+
+| Estimate | Model card |
+|---|---|
+| ![Estimate page](docs/screenshots/estimate.png) | ![Model card page](docs/screenshots/model-card.png) |
+
+## Quick start
+
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+pytest
+```
+
+## Deploy
+
+One tap: use the "Deploy to Streamlit" badge above (branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13). No secrets are needed.
+
+## Tests
+
+`pip install pytest && pytest` runs 18 tests (all passing locally); lint with `ruff check .`. CI runs both on every push and pull request.
 
 ## House Price Estimator
 
@@ -9,7 +31,9 @@ a **Streamlit house price estimator** with prediction intervals, explanations, b
 range that says how unsure the model is. **For:** people learning about calibrated regression / model cards.
 It is a teaching-grade tool, not an appraisal tool.
 
-**Who it's for / business value.** A buyer's agent, small lender analyst or relocation planner who needs a fast,
+### Who it's for
+
+ A buyer's agent, small lender analyst or relocation planner who needs a fast,
 explainable sanity check of neighbourhood-level value with an honest uncertainty range, in today's dollars, plus
 batch scoring with automatic flags for inputs the model has never seen. Comparable block groups let the user check
 the number against real data. Mainstream tools (Zillow/Redfin) publish similar ranges but no comps-vs-model
@@ -30,7 +54,9 @@ Model metrics are unchanged (retrain is deterministic): R2 0.826 before and afte
 margin (conformalized quantile regression) so the interval has its nominal coverage on unseen data.
 Code: `house_price/` (logic + UI), `streamlit_app.py` (entry), `scripts/train.py` (retrain), `models/` (artifact).
 
-**Metrics** (held-out test split, 4,128 block groups, never used for fitting/calibration; seed 42,
+## Metrics
+
+(held-out test split, 4,128 block groups, never used for fitting/calibration; seed 42,
 data: `sklearn.datasets.fetch_california_housing`, 1990 census, prices in 1990 USD):
 
 | Metric | Value |
@@ -48,22 +74,21 @@ scikit-learn 1.4.2 GradientBoosting (huber) models over 359 features, saved with
 feature names. They cannot be validated or reproduced, and unpickling files across versions is unsafe, so they were
 kept untouched and **never loaded**. The app model was retrained from public data; versions are in `models/VERSIONS.txt`.
 
-**Limitations.** 1990 data, block-group medians capped at $500,000 (not single houses, not today's prices);
+## Limitations
+
+ 1990 data, block-group medians capped at $500,000 (not single houses, not today's prices);
 California only; marginal (average) interval coverage; larger errors in expensive areas. Do not use for lending
 or appraisal.
 
-**Run locally**
-```
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-pip install pytest && pytest        # 18 tests
-python scripts/train.py             # optional: retrain (needs internet for the dataset)
-```
-**Deploy:** share.streamlit.io, branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13 (no secrets needed).
+**Retrain (optional):** `python scripts/train.py` (needs internet for the dataset).
 
 **Security:** see `SECURITY.md` (old Pinecone key and MySQL password are in git history: rotate them).
 Refresh HPI: `curl -sL https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv | grep '^CA,'` (add the header `state,year,quarter,index_nsa`).
 Note: the app sets `OMP_NUM_THREADS=1` by default because multi-threaded OpenMP was pathologically slow in containers.
+
+## Data & licences
+
+Training data: `sklearn.datasets.fetch_california_housing` (1990 US census, public), downloaded at retrain time. Inflation factor from the public FHFA House Price Index. Legacy pickles are kept untouched and never loaded.
 
 ## Workspace index
 
