@@ -26,7 +26,7 @@ def usd(x: float) -> str:
 
 
 def page_estimate() -> None:
-    st.title("🏠 House Price Estimator")
+    st.title("House price estimator")
     st.caption("Estimates the median house value of a California census block group (1990 data) "
                "with an 80% prediction interval. See the Model card for what this does and does not mean.")
     vals = {}
@@ -67,7 +67,7 @@ def page_estimate() -> None:
                 x=alt.X("effect_usd:Q", title=f"Effect on estimate ({unit_lbl})"),
                 y=alt.Y("feature:N", sort="-x", title=None),
                 color=alt.Color("direction:N", legend=None,
-                                scale=alt.Scale(domain=["raises", "lowers"], range=["#2a9d8f", "#d1495b"])),
+                                scale=alt.Scale(domain=["raises", "lowers"], range=["#1d3557", "#8da9c4"])),
                 tooltip=["feature", alt.Tooltip("effect_usd:Q", format=",.0f")]),
             width="stretch")
         st.caption("Each bar is how much the estimate changes versus replacing that one feature with the training "
