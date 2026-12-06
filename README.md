@@ -1,5 +1,7 @@
 # ML + Data Structures Workspace, with a House Price Estimator
 
+**Live app:** [https://rijulbhardwaj-ml-datastructures-dump--streamlit-app-ccr--81eqxg.streamlit.app/](https://rijulbhardwaj-ml-datastructures-dump--streamlit-app-ccr--81eqxg.streamlit.app/)
+
 Calibrated California house-price estimates with honest 80% intervals, explanations, batch CSV scoring and a model card, plus a learning workspace (regression, neural nets, data structures, interview prep).
 
 [![CI](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml)
