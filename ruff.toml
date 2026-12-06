@@ -1,0 +1,9 @@
+line-length = 110
+extend-exclude = ["legacy_models", "learning", "integrations", "data_structures"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long prose/UI strings; formatter-style wrapping not enforced
+
+[lint.per-file-ignores]
+"scripts/train.py" = ["E402"]  # house_price must import before sklearn (sets OMP threads)
