@@ -7,6 +7,7 @@
 - Persona: a buyer's agent / lender analyst needing a fast explainable sanity check with a range, in current dollars.
 
 ## Elephant / goldfish table
+
 | Item | Elephant (repo memory, deploy limits) | Goldfish (first-time user, 10 s) | Verdict |
 |---|---|---|---|
 | 1990 dollars output | Data is 1990; cannot redistribute a modern dataset we have not vetted | "$250k for LA?" looks broken | IMPROVE: FHFA CA HPI factor, labelled, toggle |
