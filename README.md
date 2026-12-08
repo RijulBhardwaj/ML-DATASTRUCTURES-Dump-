@@ -4,8 +4,8 @@
 
 Calibrated California house-price estimates with honest 80% intervals, explanations, batch CSV scoring and a model card, plus a learning workspace (regression, neural nets, data structures, interview prep).
 
-[![CI](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm)](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml)
-[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/ml-datastructures-dump-&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py)
+[![CI](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RijulBhardwaj/ml-datastructures-dump-/actions/workflows/ci.yml)
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=RijulBhardwaj/ml-datastructures-dump-&branch=main&mainModule=streamlit_app.py)
 
 | Estimate | Model card |
 |---|---|
@@ -62,7 +62,7 @@ ruff check .
 
 ## Deploy
 
-One tap: use the "Deploy to Streamlit" badge above (branch `ccr-89469e25-qxfhkm`, main file `streamlit_app.py`, Python 3.13). No secrets are needed.
+One tap: use the "Deploy to Streamlit" badge above (branch `main`, main file `streamlit_app.py`, Python 3.13). No secrets are needed.
 
 ## Metrics
 
