@@ -1,0 +1,96 @@
+{
+  "n_test": 4128,
+  "mae_usd": 30344.481140692104,
+  "rmse_usd": 48340.33921076833,
+  "r2": 0.8264024291360067,
+  "median_abs_pct_error": 0.11024779835517068,
+  "interval_nominal_coverage": 0.8,
+  "interval_empirical_coverage": 0.7999031007751938,
+  "interval_mean_width_usd": 99855.7053176648,
+  "conformal_qhat_usd": 4983.115066638488,
+  "n_train": 12384,
+  "n_calibration": 4128,
+  "permutation_importance_mae_usd": {
+    "MedInc": {
+      "mean": 40839.092432444144,
+      "std": 927.0564507639236
+    },
+    "HouseAge": {
+      "mean": 3368.2345518887428,
+      "std": 211.19492557418977
+    },
+    "AveRooms": {
+      "mean": 4358.047926841412,
+      "std": 127.68986841091744
+    },
+    "AveBedrms": {
+      "mean": 571.5278578990321,
+      "std": 76.6969828415955
+    },
+    "Population": {
+      "mean": 295.1205890060279,
+      "std": 38.504143107216905
+    },
+    "AveOccup": {
+      "mean": 13466.668501178641,
+      "std": 262.1137470048155
+    },
+    "Latitude": {
+      "mean": 60271.221385359255,
+      "std": 523.5766937272724
+    },
+    "Longitude": {
+      "mean": 52037.27263542884,
+      "std": 799.0266190342279
+    }
+  },
+  "train_medians": {
+    "MedInc": 3.5313,
+    "HouseAge": 29.0,
+    "AveRooms": 5.228469505178366,
+    "AveBedrms": 1.0493827160493827,
+    "Population": 1174.0,
+    "AveOccup": 2.8300373580069937,
+    "Latitude": 34.25,
+    "Longitude": -118.49
+  },
+  "target_range_usd": [
+    14999.000000000002,
+    500000.99999999994
+  ],
+  "data_source": "sklearn.datasets.fetch_california_housing (1990 US census block groups, n=20640)",
+  "training_ranges": {
+    "MedInc": {
+      "min": 0.4999,
+      "max": 15.0001
+    },
+    "HouseAge": {
+      "min": 1.0,
+      "max": 52.0
+    },
+    "AveRooms": {
+      "min": 0.8461538461538461,
+      "max": 141.9090909090909
+    },
+    "AveBedrms": {
+      "min": 0.3333333333333333,
+      "max": 34.06666666666667
+    },
+    "Population": {
+      "min": 3.0,
+      "max": 35682.0
+    },
+    "AveOccup": {
+      "min": 0.6923076923076923,
+      "max": 1243.3333333333333
+    },
+    "Latitude": {
+      "min": 32.54,
+      "max": 41.95
+    },
+    "Longitude": {
+      "min": -124.35,
+      "max": -114.31
+    }
+  }
+}

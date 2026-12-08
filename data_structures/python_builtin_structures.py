@@ -54,8 +54,6 @@ print("Symmetric difference with {4, 5, 6}:", my_set.symmetric_difference({4, 5,
 # Dictionaries
 print("\n### Dictionaries ###")
 
-import pandas as pd
-import seaborn as sns
 my_dict = {'a': 1, 'b': 2, 'c': 3}
 print("Original Dictionary:", my_dict)
 my_dict['d'] = 4

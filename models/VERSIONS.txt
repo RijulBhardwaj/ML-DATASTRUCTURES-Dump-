@@ -1,0 +1,6 @@
+Model artifact was trained with these versions; load with the same scikit-learn.
+python==3.13.18
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+joblib==1.6.0
