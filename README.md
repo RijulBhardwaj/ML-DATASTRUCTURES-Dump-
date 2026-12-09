@@ -115,3 +115,13 @@ Training data: `sklearn.datasets.fetch_california_housing` (1990 US census, publ
 | `learning/interview_prep/main_questions.md` | Worked solutions to 6 classic interview problems (Two Sum, Kadane, ...). |
 | `integrations/Pinecone.py` | Pinecone vector DB quickstart. **Reads `PINECONE_API_KEY` from the environment; the old hardcoded key is still in git history and must be revoked (SECURITY.md).** |
 | `legacy_models/*.pkl` | Original pickles (sklearn 1.4.2), preserved, not loaded by anything. |
+
+<!-- ai-profile:start -->
+## Author
+
+Built by **Rijul Bhardwaj**, AI Engineer at Accion Labs (Bengaluru, India).
+
+[Portfolio](https://personal-website.rijul-ec21.workers.dev/) · [GitHub](https://github.com/RijulBhardwaj) · [LinkedIn](https://www.linkedin.com/in/rijul-bhardwaj-22206629a)
+
+To cite this project, use **Cite this repository** on the GitHub page (from `CITATION.cff`).
+<!-- ai-profile:end -->

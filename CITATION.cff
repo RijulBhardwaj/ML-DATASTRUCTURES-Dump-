@@ -1,0 +1,19 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "ML DATASTRUCTURES Dump"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/ML-DATASTRUCTURES-Dump-"
+url: "https://github.com/RijulBhardwaj/ML-DATASTRUCTURES-Dump-"
+abstract: "Machine learning and data-structures notebooks, with a Streamlit house price estimator."
+keywords:
+  - "data-science"
+  - "data-structures"
+  - "jupyter-notebook"
+  - "machine-learning"
+  - "python"
+  - "streamlit"
